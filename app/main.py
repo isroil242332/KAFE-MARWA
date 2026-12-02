@@ -7,12 +7,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR.parent / ".env")
 DB_PATH = os.getenv("DATABASE_PATH", str(BASE_DIR / "cafe.db"))
 SHOP_ID = os.getenv("YOOKASSA_SHOP_ID", "")
 SHOP_SECRET = os.getenv("YOOKASSA_SECRET_KEY", "")
@@ -129,6 +131,8 @@ async def create_order(payload: OrderRequest):
         response.raise_for_status()
         payment = response.json()
     except (httpx.HTTPError, ValueError) as exc:
+        with db() as conn:
+            conn.execute("UPDATE orders SET payment_status='payment_failed' WHERE id=?", (order_id,))
         raise HTTPException(502, "Не удалось создать платёж. Попробуйте ещё раз или свяжитесь с кафе.") from exc
     confirmation_url = payment.get("confirmation", {}).get("confirmation_url")
     if not confirmation_url or not payment.get("id"):
