@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Закажите любимые блюда KAFE MARWA с доставкой или самовывозом.">
+  <title>KAFE MARWA — вкусно рядом</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KAFE MARWA — главная">
+      <span class="brand-mark">M</span><span>KAFE <b>MARWA</b></span>
+    </a>
+    <div class="hours"><span class="hours-dot"></span><span id="hours-label">Ежедневно · 09:00–23:00</span></div>
+    <a class="header-cart" id="header-cart" href="#checkout">Корзина <span id="header-count">0</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ВОСТОЧНАЯ КУХНЯ · ГОТОВИМ С ДУШОЙ</p>
+        <h1>Тепло домашней кухни<br><em>у вас дома</em></h1>
+        <p class="hero-text">Свежие блюда, щедрые порции и знакомые вкусы. Закажите к столу или заберите по пути.</p>
+        <a class="primary-link" href="#menu">Выбрать блюда <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="plate"><span>🍛</span></div>
+        <div class="art-caption">с любовью<br>к каждому блюду</div>
+      </div>
+      <div class="hero-meta"><span>01 / 03</span><span>ДОСТАВКА И САМОВЫВОЗ</span><span>КАЖДЫЙ ДЕНЬ</span></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">НАШЕ МЕНЮ</p><h2>Выберите своё</h2></div>
+        <p class="muted">Приготовим после заказа,<br>чтобы было по-настоящему свежим.</p>
+      </div>
+      <nav id="categories" class="categories" aria-label="Категории меню"></nav>
+      <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="checkout-section" id="checkout">
+      <div class="checkout-intro">
+        <p class="eyebrow">ОСТАЛСЯ ОДИН ШАГ</p>
+        <h2>Ваш заказ</h2>
+        <p class="muted">Оформление без регистрации.<br>Оплатите безопасно на странице платёжного сервиса.</p>
+        <div class="checkout-note"><span>✳</span> Работаем каждый день<br>с 09:00 до 23:00</div>
+      </div>
+      <div class="checkout-card">
+        <div id="cart-lines" class="cart-lines"><p class="empty-cart">Корзина пока пуста. Добавьте что-нибудь вкусное из меню.</p></div>
+        <div class="total-row"><span>Итого</span><strong id="total">0 ₽</strong></div>
+        <form id="order-form">
+          <fieldset class="choice-group">
+            <legend>Как получить заказ?</legend>
+            <label class="choice"><input type="radio" name="fulfillment" value="delivery" checked><span>Доставка</span></label>
+            <label class="choice"><input type="radio" name="fulfillment" value="pickup"><span>Самовывоз</span></label>
+          </fieldset>
+          <div class="form-grid">
+            <label>Ваше имя<input name="name" autocomplete="name" placeholder="Например, Амина" required minlength="2"></label>
+            <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></label>
+            <label id="address-field" class="full">Адрес доставки<input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира"></label>
+            <label class="full">Комментарий <span class="optional">необязательно</span><textarea name="comment" rows="2" placeholder="Пожелания к заказу"></textarea></label>
+          </div>
+          <fieldset class="choice-group payment-group">
+            <legend>Способ оплаты</legend>
+            <label class="choice"><input type="radio" name="payment_method" value="bank_card" checked><span>Банковская карта</span></label>
+            <label class="choice"><input type="radio" name="payment_method" value="sbp"><span>СБП</span></label>
+          </fieldset>
+          <p id="form-message" class="form-message" role="status"></p>
+          <button class="submit-order" type="submit">Перейти к оплате <span>→</span></button>
+          <p class="secure-note">Защищённая оплата · Карта вводится на стороне платёжного сервиса</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span>KAFE <b>MARWA</b></span></a><span>С заботой о вашем столе</span><span>Ежедневно · 09:00–23:00</span></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
