@@ -2,7 +2,7 @@ import os
 import sqlite3
 import uuid
 from datetime import datetime, time
-from decimal import Decimal
+import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -110,10 +110,10 @@ async def create_order(payload: OrderRequest):
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')""",
             (order_id, datetime.now(ZoneInfo(TIMEZONE)).isoformat(), payload.name,
              payload.phone, payload.fulfillment, payload.address, payload.comment,
-             __import__("json").dumps(order_lines, ensure_ascii=False), total, payload.payment_method))
+             json.dumps(order_lines, ensure_ascii=False), total, payload.payment_method))
 
     payment_data = {
-        "amount": {"value": f"{Decimal(total) / 100:.2f}", "currency": CURRENCY},
+        "amount": {"value": f"{Decimal(total):.2f}", "currency": CURRENCY},
         "capture": True,
         "confirmation": {"type": "redirect", "return_url": f"{PUBLIC_URL}/?order={order_id}"},
         "payment_method_data": {"type": payload.payment_method},
